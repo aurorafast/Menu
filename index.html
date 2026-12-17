@@ -278,7 +278,7 @@
         </div>
     </div>
 
-    <!-- MODAL 1: RESUMEN DEL PEDIDO / WHATSAPP -->
+    <!-- MODAL 1: RESUMEN DEL PEDIDO / CARRITO -->
     <div id="orderModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
         <div class="bg-[#0b0f17] border border-aurora-cyan/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
             <div class="flex justify-between items-center pb-3 border-b border-slate-800">
@@ -303,7 +303,152 @@
                 <button onclick="clearCart()" class="col-span-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors">
                     Vaciar
                 </button>
-                <button onclick="sendWhatsAppOrder()" class="col-span-2 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                <button onclick="openDeliveryModal()" class="col-span-2 py-3 rounded-xl bg-aurora-cyan hover:bg-cyan-300 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-[0_0_16px_rgba(0,229,255,0.3)]">
+                    Continuar al pedido ›
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: OPCIONES DE ENTREGA -->
+    <div id="deliveryModal" class="fixed inset-0 z-50 bg-[#05070a]/95 backdrop-blur-md hidden flex-col justify-between p-4 sm:items-center sm:justify-center">
+        <div class="w-full max-w-md h-full sm:h-auto sm:max-h-[92vh] flex flex-col justify-between bg-[#05070a] sm:bg-[#0b0f17] sm:border sm:border-aurora-cyan/40 sm:rounded-3xl sm:p-6 overflow-y-auto">
+            <!-- Barra superior -->
+            <div>
+                <div class="flex items-center justify-between py-2 mb-5">
+                    <button type="button" onclick="backToOrderModal()" aria-label="Volver al carrito" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 text-aurora-cyan flex items-center justify-center hover:border-aurora-cyan/60 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h3 class="font-display font-extrabold text-base sm:text-lg text-aurora-cyan tracking-wide">Opciones de Entrega</h3>
+                    <button type="button" onclick="closeDeliveryModal()" aria-label="Cerrar opciones de entrega" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 text-slate-300 flex items-center justify-center hover:text-white hover:border-aurora-cyan/60 transition-colors">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Tarjeta informativa de local -->
+                <div class="mb-5 px-4 py-3 rounded-2xl bg-[#0b0f17] border border-slate-800/90 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-aurora-cyan/15 border border-aurora-cyan/30 text-aurora-cyan flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Local seleccionado</p>
+                        <p class="text-sm font-display font-bold text-white truncate">Aurora Burger &amp; More</p>
+                    </div>
+                </div>
+
+                <!-- 3 Tarjetas de modalidad de entrega -->
+                <div class="space-y-3.5">
+                    <!-- 1. Recoger en tienda -->
+                    <button type="button" data-delivery="Recoger en tienda" onclick="selectDeliveryOption('Recoger en tienda')" class="delivery-card relative w-full rounded-2xl p-5 bg-[#0b0f17] border transition-all flex flex-col items-center justify-center gap-2.5 text-center border-aurora-cyan shadow-[0_0_20px_rgba(0,229,255,0.22)]">
+                        <span class="delivery-check absolute top-3 right-3 w-6 h-6 rounded-full bg-aurora-cyan text-slate-950 flex items-center justify-center text-xs font-black">✓</span>
+                        <svg class="w-9 h-9 text-aurora-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-5h15L21 9M3 9h18M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M9 20v-6h6v6"/>
+                        </svg>
+                        <span class="font-display font-bold text-sm text-white">Recoger en tienda</span>
+                    </button>
+
+                    <!-- 2. Consumir en restaurante -->
+                    <button type="button" data-delivery="Consumir en restaurante" onclick="selectDeliveryOption('Consumir en restaurante')" class="delivery-card relative w-full rounded-2xl p-5 bg-[#0b0f17] border border-slate-800 hover:border-aurora-cyan/45 transition-all flex flex-col items-center justify-center gap-2.5 text-center">
+                        <span class="delivery-check hidden absolute top-3 right-3 w-6 h-6 rounded-full bg-aurora-cyan text-slate-950 flex items-center justify-center text-xs font-black">✓</span>
+                        <svg class="w-9 h-9 text-aurora-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 11c0-3.5 3.6-6 8-6s8 2.5 8 6H4z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 14h18M5 17h14a2 2 0 01-2 2H7a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span class="font-display font-bold text-sm text-white">Consumir en restaurante</span>
+                    </button>
+
+                    <!-- 3. A domicilio -->
+                    <button type="button" data-delivery="A domicilio" onclick="selectDeliveryOption('A domicilio')" class="delivery-card relative w-full rounded-2xl p-5 bg-[#0b0f17] border border-slate-800 hover:border-aurora-cyan/45 transition-all flex flex-col items-center justify-center gap-2.5 text-center">
+                        <span class="delivery-check hidden absolute top-3 right-3 w-6 h-6 rounded-full bg-aurora-cyan text-slate-950 flex items-center justify-center text-xs font-black">✓</span>
+                        <svg class="w-9 h-9 text-aurora-cyan" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3V7zM14 10h4l3 3v3h-7v-6z"/>
+                            <circle cx="7.5" cy="17.5" r="1.5"/>
+                            <circle cx="17.5" cy="17.5" r="1.5"/>
+                        </svg>
+                        <span class="font-display font-bold text-sm text-white">A domicilio</span>
+                    </button>
+                </div>
+
+                <!-- Campo de dirección visible solo si elige "A domicilio" -->
+                <div id="deliveryAddressWrap" class="hidden mt-4 transition-all">
+                    <label for="deliveryAddressInput" class="block text-[11px] font-semibold text-aurora-cyan mb-1.5">Dirección / punto de referencia:</label>
+                    <input
+                        id="deliveryAddressInput"
+                        type="text"
+                        placeholder="Ej: Urb. ..., calle ..., casa #, frente a..."
+                        class="w-full px-4 py-3 rounded-2xl bg-[#070b12] border border-slate-700 focus:border-aurora-cyan focus:outline-none text-xs text-white placeholder-slate-500 transition-colors"
+                    />
+                </div>
+            </div>
+
+            <!-- Botón inferior Continuar -->
+            <div class="pt-6 pb-2">
+                <button type="button" onclick="openConfirmModal()" class="w-full py-3.5 rounded-full bg-aurora-cyan hover:bg-cyan-300 text-slate-950 font-display font-extrabold text-sm tracking-wide shadow-[0_0_24px_rgba(0,229,255,0.4)] transition-all active:scale-[0.98] flex items-center justify-center gap-1.5">
+                    Continuar <span class="text-base leading-none">›</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: CONFIRMAR Y ENVIAR PEDIDO -->
+    <div id="confirmModal" class="fixed inset-0 z-50 bg-[#05070a]/95 backdrop-blur-md hidden flex-col justify-between p-4 sm:items-center sm:justify-center">
+        <div class="w-full max-w-md h-full sm:h-auto sm:max-h-[92vh] flex flex-col justify-between bg-[#05070a] sm:bg-[#0b0f17] sm:border sm:border-aurora-cyan/40 sm:rounded-3xl sm:p-6 overflow-y-auto">
+            <div>
+                <!-- Barra superior -->
+                <div class="flex items-center justify-between py-2 mb-4">
+                    <button type="button" onclick="backToDeliveryModal()" aria-label="Volver a opciones de entrega" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 text-aurora-cyan flex items-center justify-center hover:border-aurora-cyan/60 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <h3 class="font-display font-extrabold text-base sm:text-lg text-aurora-cyan tracking-wide">Confirmar Pedido</h3>
+                    <button type="button" onclick="closeConfirmModal()" aria-label="Cerrar confirmación" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 text-slate-300 flex items-center justify-center hover:text-white hover:border-aurora-cyan/60 transition-colors">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- Resumen de entrega -->
+                <div class="mb-4 px-4 py-3 rounded-2xl bg-[#0b0f17] border border-aurora-cyan/35">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Modalidad de entrega</p>
+                    <p id="confirmDeliveryText" class="text-sm font-display font-bold text-white mt-0.5">Recoger en tienda</p>
+                    <p id="confirmAddressText" class="hidden text-xs text-cyan-200 mt-1 leading-snug"></p>
+                </div>
+
+                <!-- Resumen de productos -->
+                <div class="mb-4">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Resumen de tu pedido</p>
+                    <div id="confirmItemsList" class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                        <!-- Items dinámicos -->
+                    </div>
+                    <div id="confirmTotalRow" class="hidden mt-3 pt-3 border-t border-slate-800 flex justify-between items-center">
+                        <span class="text-xs text-slate-400">Total estimado:</span>
+                        <span id="confirmTotal" class="font-display font-black text-base text-aurora-cyan"></span>
+                    </div>
+                </div>
+
+                <!-- Campo opcional: Nombre del cliente -->
+                <div class="mt-2">
+                    <label for="customerNameInput" class="block text-[11px] font-semibold text-aurora-cyan mb-1.5">Tu nombre (opcional):</label>
+                    <input
+                        id="customerNameInput"
+                        type="text"
+                        placeholder="Ej: Gabriel, María..."
+                        class="w-full px-4 py-3 rounded-2xl bg-[#070b12] border border-slate-700 focus:border-aurora-cyan focus:outline-none text-xs text-white placeholder-slate-500 transition-colors"
+                    />
+                </div>
+            </div>
+
+            <!-- Botón final Enviar pedido por WhatsApp -->
+            <div class="pt-6 pb-2">
+                <button type="button" onclick="confirmDeliveryAndSend()" class="w-full py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-extrabold text-sm tracking-wide shadow-[0_0_24px_rgba(16,185,129,0.45)] transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.11-.23-.17-.48-.29z"/>
+                    </svg>
                     Enviar pedido por WhatsApp
                 </button>
             </div>
@@ -385,7 +530,7 @@
 
         /**
          * =========================================================================
-         * DATOS DEL MENÚ - 7 CATEGORÍAS EXACTAS (`price: 0` = "Consultar")
+         * DATOS DEL MENÚ - 7 CATEGORÍAS EXACTAS (`price: 0` = oculto)
          * =========================================================================
          */
         const MENU_DATA = [
@@ -585,6 +730,7 @@
         let searchQuery = '';
         let currentCustomItemId = null;
         let pendingAddonItem = null;
+        let selectedDeliveryOption = 'Recoger en tienda';
 
         // Extraer ingredientes desde la descripción
         function parseIngredients(desc) {
@@ -920,27 +1066,27 @@
             updateCartUI();
             renderMenu(currentCategory);
             closeOrderModal();
+            showToast('Pedido vaciado');
         }
 
         function updateCartUI() {
             const items = Object.values(cart);
-            const totalQty = items.reduce((acc, i) => acc + i.qty, 0);
-            const totalPrice = items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const count = items.reduce((acc, i) => acc + i.qty, 0);
+            const total = items.reduce((acc, i) => acc + (i.price * i.qty), 0);
 
-            document.getElementById('cartCount').textContent = totalQty;
-            document.getElementById('cartTotal').textContent = totalPrice > 0 ? `$${totalPrice.toFixed(2)}` : 'Ver selección';
-            document.getElementById('modalTotal').textContent = totalPrice > 0 ? `$${totalPrice.toFixed(2)}` : 'Por confirmar';
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartTotal').textContent = total > 0 ? `$${total.toFixed(2)}` : `${count} ${count === 1 ? 'producto' : 'productos'}`;
 
             const bar = document.getElementById('cartBar');
-            if (totalQty > 0) {
+            if (count > 0) {
                 bar.classList.remove('translate-y-28');
             } else {
                 bar.classList.add('translate-y-28');
             }
         }
 
-        // Modal de pedido
         function openOrderModal() {
+            if (Object.keys(cart).length === 0) return;
             renderModalItems();
             const modal = document.getElementById('orderModal');
             modal.classList.remove('hidden');
@@ -956,33 +1102,166 @@
         function renderModalItems() {
             const list = document.getElementById('orderItemsList');
             const items = Object.values(cart);
+            const total = items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
             if (items.length === 0) {
                 closeOrderModal();
                 return;
             }
 
             list.innerHTML = items.map(item => `
-                <div class="flex justify-between items-center bg-[#05070a] p-3 rounded-xl border border-slate-800 gap-2">
-                    <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between bg-[#05070a] border border-slate-800 rounded-xl p-3 gap-2">
+                    <div class="min-w-0 flex-1">
                         <p class="text-xs font-bold text-white leading-snug">${item.name}</p>
-                        ${item.customLabel ? `<p class="text-[11px] text-amber-300/90 mt-0.5 leading-snug">${item.customLabel}</p>` : ''}
-                        <p class="text-[11px] text-aurora-cyan font-semibold mt-0.5">${item.price > 0 ? `$${(item.price * item.qty).toFixed(2)}` : 'Precio por confirmar'}</p>
+                        ${item.customLabel ? `<p class="text-[10px] text-amber-300 mt-1 leading-snug">${item.customLabel}</p>` : ''}
+                        <p class="text-[11px] text-aurora-cyan mt-0.5">${item.price > 0 ? `$${(item.price * item.qty).toFixed(2)}` : ''}</p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="removeFromCart('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold">-</button>
-                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                        <button onclick="addCartEntry('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-aurora-cyan text-slate-950 text-xs font-bold">+</button>
+                        <button onclick="removeFromCart('${item.cartKey.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold">-</button>
+                        <span class="text-xs font-bold text-white">${item.qty}</span>
+                        <button onclick="addCartEntry('${item.cartKey.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded-full bg-aurora-cyan text-slate-950 text-xs font-bold">+</button>
                     </div>
                 </div>
             `).join('');
+
+            document.getElementById('modalTotal').textContent = total > 0 ? `$${total.toFixed(2)}` : 'Por confirmar';
         }
 
-        // Enviar pedido por WhatsApp
-        function sendWhatsAppOrder() {
+        // =========================================================================
+        // MODAL "OPCIONES DE ENTREGA" & ENVÍO POR WHATSAPP
+        // =========================================================================
+        function openDeliveryModal() {
+            const items = Object.values(cart);
+            if (items.length === 0) return;
+
+            closeOrderModal();
+            selectDeliveryOption(selectedDeliveryOption || 'Recoger en tienda');
+
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function backToOrderModal() {
+            closeDeliveryModal();
+            openOrderModal();
+        }
+
+        function selectDeliveryOption(option) {
+            selectedDeliveryOption = option;
+
+            document.querySelectorAll('.delivery-card').forEach(card => {
+                const isSelected = card.dataset.delivery === option;
+                const check = card.querySelector('.delivery-check');
+
+                if (isSelected) {
+                    card.className = 'delivery-card relative w-full rounded-2xl p-5 bg-[#0b0f17] border transition-all flex flex-col items-center justify-center gap-2.5 text-center border-aurora-cyan shadow-[0_0_20px_rgba(0,229,255,0.22)]';
+                    if (check) check.classList.remove('hidden');
+                } else {
+                    card.className = 'delivery-card relative w-full rounded-2xl p-5 bg-[#0b0f17] border border-slate-800 hover:border-aurora-cyan/45 transition-all flex flex-col items-center justify-center gap-2.5 text-center';
+                    if (check) check.classList.add('hidden');
+                }
+            });
+
+            const addressWrap = document.getElementById('deliveryAddressWrap');
+            if (option === 'A domicilio') {
+                addressWrap.classList.remove('hidden');
+            } else {
+                addressWrap.classList.add('hidden');
+            }
+        }
+
+        function confirmDeliveryAndSend() {
+            const addressInput = document.getElementById('deliveryAddressInput');
+            const address = addressInput ? addressInput.value.trim() : '';
+            const nameInput = document.getElementById('customerNameInput');
+            const customerName = nameInput ? nameInput.value.trim() : '';
+
+            sendWhatsAppOrder(selectedDeliveryOption, address, customerName);
+        }
+
+        // =========================================================================
+        // MODAL "CONFIRMAR Y ENVIAR PEDIDO"
+        // =========================================================================
+        function openConfirmModal() {
+            const items = Object.values(cart);
+            if (items.length === 0) return;
+
+            const addressInput = document.getElementById('deliveryAddressInput');
+            const address = addressInput ? addressInput.value.trim() : '';
+
+            document.getElementById('confirmDeliveryText').textContent = selectedDeliveryOption;
+            const confirmAddressEl = document.getElementById('confirmAddressText');
+            if (selectedDeliveryOption === 'A domicilio' && address) {
+                confirmAddressEl.textContent = `Dirección: ${address}`;
+                confirmAddressEl.classList.remove('hidden');
+            } else {
+                confirmAddressEl.classList.add('hidden');
+            }
+
+            const list = document.getElementById('confirmItemsList');
+            let total = 0;
+            list.innerHTML = items.map(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                return `
+                    <div class="bg-[#0b0f17] border border-slate-800 rounded-xl p-3 flex justify-between items-start gap-2">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-white leading-snug">${item.qty}x ${item.name}</p>
+                            ${item.customLabel ? `<p class="text-[10px] text-amber-300 mt-1 leading-snug">${item.customLabel}</p>` : ''}
+                        </div>
+                        ${item.price > 0 ? `<span class="text-xs font-display font-bold text-aurora-cyan shrink-0">$${sub.toFixed(2)}</span>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const totalRow = document.getElementById('confirmTotalRow');
+            if (total > 0) {
+                document.getElementById('confirmTotal').textContent = `$${total.toFixed(2)}`;
+                totalRow.classList.remove('hidden');
+            } else {
+                totalRow.classList.add('hidden');
+            }
+
+            closeDeliveryModal();
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function backToDeliveryModal() {
+            closeConfirmModal();
+            const modal = document.getElementById('deliveryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function sendWhatsAppOrder(deliveryOption = 'Recoger en tienda', address = '', customerName = '') {
             const items = Object.values(cart);
             if (items.length === 0) return;
 
             let message = "🍔 *NUEVO PEDIDO - AURORA BURGER & MORE* 🍔\n\n";
+            if (customerName) {
+                message += `*Cliente:* ${customerName}\n`;
+            }
+            message += `*Modalidad de entrega:* ${deliveryOption}\n`;
+            if (deliveryOption === 'A domicilio' && address) {
+                message += `*Dirección:* ${address}\n`;
+            }
+            message += "\n*Detalle del pedido:*\n";
+
             let total = 0;
 
             items.forEach(item => {
