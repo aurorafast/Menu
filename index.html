@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aurora Burger & More | Menú Digital</title>
+    <title>Aurora Burger & More | Haz tu Pedido</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Montserrat & Inter -->
@@ -21,12 +21,12 @@
                     },
                     colors: {
                         aurora: {
-                            bg: '#080b10',
-                            card: '#0f141f',
-                            border: '#1e293b',
-                            blue: '#00a8ff',
-                            electric: '#1d9bf0',
-                            glow: 'rgba(0, 168, 255, 0.35)'
+                            bg: '#05070a',
+                            surface: '#0b0f17',
+                            card: '#0f1522',
+                            cyan: '#00e5ff',
+                            blue: '#0ea5e9',
+                            glow: 'rgba(0, 229, 255, 0.35)'
                         }
                     }
                 }
@@ -37,8 +37,8 @@
     <style>
         /* Fondo oscuro con degradado radial neón sutil */
         body {
-            background-color: #080b10;
-            background-image: radial-gradient(circle at 50% 10%, #131c2e 0%, #080b10 65%);
+            background-color: #05070a;
+            background-image: radial-gradient(circle at 50% 8%, #0e192b 0%, #05070a 65%);
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
         }
@@ -52,46 +52,46 @@
             scrollbar-width: none;
         }
 
-        /* Efecto neón sutil en logo */
+        /* Efecto neón en logo */
         .neon-glow {
-            filter: drop-shadow(0 0 10px rgba(0, 168, 255, 0.45));
+            filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.42));
         }
 
         .card-neon:hover {
-            border-color: rgba(0, 168, 255, 0.5);
-            box-shadow: 0 0 18px rgba(0, 168, 255, 0.14);
+            border-color: rgba(0, 229, 255, 0.48);
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.14);
         }
 
-        /* Marco geométrico estilo menú impreso */
+        /* Marco geométrico estilo menú moderno */
         .deco-frame {
             position: relative;
-            border: 1px solid rgba(29, 155, 240, 0.28);
-            box-shadow: inset 0 0 24px rgba(0, 168, 255, 0.03);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            box-shadow: inset 0 0 24px rgba(0, 229, 255, 0.03);
         }
         .deco-frame::before {
             content: '';
             position: absolute;
             inset: 3px;
-            border: 1px solid rgba(29, 155, 240, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.1);
             pointer-events: none;
             border-radius: inherit;
         }
     </style>
 </head>
-<body class="min-h-screen pb-28 antialiased selection:bg-aurora-blue selection:text-slate-950">
+<body class="min-h-screen pb-28 antialiased selection:bg-aurora-cyan selection:text-slate-950">
 
-    <!-- Contenedor principal móvil optimizado para tarjeta NFC -->
+    <!-- Contenedor principal móvil optimizado -->
     <div class="max-w-lg mx-auto min-h-screen relative px-4 pt-5 sm:border-x sm:border-slate-800/70">
 
         <!-- Detalles geométricos superiores -->
-        <div class="flex justify-between items-center text-aurora-blue/60 mb-1 px-1 pointer-events-none">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <div class="flex justify-between items-center text-aurora-cyan/70 mb-1 px-1 pointer-events-none">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
             </svg>
-            <div class="h-[1px] flex-1 mx-3 bg-gradient-to-r from-transparent via-aurora-blue/40 to-transparent"></div>
-            <span class="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-semibold">Haz tu Pedido</span>
-            <div class="h-[1px] flex-1 mx-3 bg-gradient-to-r from-transparent via-aurora-blue/40 to-transparent"></div>
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <div class="h-[1px] flex-1 mx-3 bg-gradient-to-r from-transparent via-aurora-cyan/45 to-transparent"></div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-aurora-cyan font-bold">Haz tu Pedido</span>
+            <div class="h-[1px] flex-1 mx-3 bg-gradient-to-r from-transparent via-aurora-cyan/45 to-transparent"></div>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
             </svg>
         </div>
@@ -99,16 +99,16 @@
         <!-- HEADER / LOGO SVG AURORA BURGER & MORE -->
         <header class="text-center pt-2 pb-5">
             <div class="inline-block relative">
-                <svg class="w-64 h-44 mx-auto neon-glow" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aurora Burger and More - Fast Food">
+                <svg class="w-60 h-40 mx-auto neon-glow" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aurora Burger and More - Fast Food">
                     <defs>
-                        <linearGradient id="blueGrad" x1="60" y1="20" x2="250" y2="120" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#38bdf8"/>
-                            <stop offset="50%" stop-color="#00a8ff"/>
+                        <linearGradient id="cyanGrad" x1="60" y1="20" x2="250" y2="120" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00e5ff"/>
+                            <stop offset="50%" stop-color="#0ea5e9"/>
                             <stop offset="100%" stop-color="#0284c7"/>
                         </linearGradient>
                     </defs>
-                    <!-- Arco creciente azul -->
-                    <path d="M84 108C79 70 106 34 146 28C184 22 218 46 227 80C214 52 183 35 149 40C112 45 88 75 84 108Z" fill="url(#blueGrad)"/>
+                    <!-- Arco creciente neón -->
+                    <path d="M84 108C79 70 106 34 146 28C184 22 218 46 227 80C214 52 183 35 149 40C112 45 88 75 84 108Z" fill="url(#cyanGrad)"/>
                     <!-- Pan superior hamburguesa -->
                     <path d="M114 82C114 63 132 50 156 50C180 50 198 63 198 82C198 85 195 87 192 87H120C117 87 114 85 114 82Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
                     <!-- Semillas de sésamo -->
@@ -117,33 +117,36 @@
                     <ellipse cx="174" cy="68" rx="3" ry="1.5" transform="rotate(20 174 68)" fill="white"/>
                     <ellipse cx="133" cy="73" rx="3" ry="1.5" transform="rotate(-10 133 73)" fill="white"/>
                     <ellipse cx="154" cy="73" rx="3" ry="1.5" fill="white"/>
-                    <!-- Lechuga ondulada azul -->
-                    <path d="M111 95C116 91 121 91 126 95C131 99 136 99 141 95C146 91 151 91 156 95C161 99 166 99 171 95C176 91 181 91 186 95C191 99 196 99 201 95" stroke="#00a8ff" stroke-width="3.5" stroke-linecap="round"/>
-                    <!-- Carne blanca -->
+                    <!-- Lechuga ondulada cian -->
+                    <path d="M111 95C116 91 121 91 126 95C131 99 136 99 141 95C146 91 151 91 156 95C161 99 166 99 171 95C176 91 181 91 186 95C191 99 196 99 201 95" stroke="#00e5ff" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Carne -->
                     <rect x="114" y="102" width="84" height="6" rx="3" stroke="white" stroke-width="3"/>
-                    <!-- Pan inferior azul -->
-                    <path d="M116 112H196V115C196 118.5 193 121 189.5 121H122.5C119 121 116 118.5 116 115V112Z" stroke="#00a8ff" stroke-width="3.5" stroke-linejoin="round"/>
-                    <!-- Destello estrella 4 puntas derecha -->
-                    <path d="M238 66L242 84L260 88L242 92L238 110L234 92L216 88L234 84L238 66Z" fill="url(#blueGrad)"/>
+                    <!-- Pan inferior -->
+                    <path d="M116 112H196V115C196 118.5 193 121 189.5 121H122.5C119 121 116 118.5 116 115V112Z" stroke="#0ea5e9" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Destello derecha -->
+                    <path d="M238 66L242 84L260 88L242 92L238 110L234 92L216 88L234 84L238 66Z" fill="url(#cyanGrad)"/>
                     <!-- Texto AURORA -->
                     <text x="160" y="158" text-anchor="middle" fill="white" font-family="Montserrat, sans-serif" font-weight="900" font-style="italic" font-size="44" letter-spacing="2">AURORA</text>
-                    <!-- Destello azul sobre la última A -->
-                    <path d="M245 157C258 148 273 143 288 141C275 147 262 153 245 157Z" fill="#00a8ff"/>
+                    <!-- Destello sobre la última A -->
+                    <path d="M245 157C258 148 273 143 288 141C275 147 262 153 245 157Z" fill="#00e5ff"/>
                     <!-- Subtítulo BURGER & MORE -->
-                    <line x1="48" y1="175" x2="72" y2="175" stroke="#00a8ff" stroke-width="1.5"/>
-                    <text x="160" y="180" text-anchor="middle" fill="#00a8ff" font-family="Montserrat, sans-serif" font-weight="700" font-size="13.5" letter-spacing="3.5">BURGER &amp; MORE</text>
-                    <line x1="248" y1="175" x2="272" y2="175" stroke="#00a8ff" stroke-width="1.5"/>
+                    <line x1="48" y1="175" x2="72" y2="175" stroke="#00e5ff" stroke-width="1.5"/>
+                    <text x="160" y="180" text-anchor="middle" fill="#00e5ff" font-family="Montserrat, sans-serif" font-weight="700" font-size="13.5" letter-spacing="3.5">BURGER &amp; MORE</text>
+                    <line x1="248" y1="175" x2="272" y2="175" stroke="#00e5ff" stroke-width="1.5"/>
                     <!-- Subtítulo FAST FOOD -->
-                    <line x1="88" y1="194" x2="106" y2="194" stroke="#00a8ff" stroke-width="1.5"/>
+                    <line x1="88" y1="194" x2="106" y2="194" stroke="#0ea5e9" stroke-width="1.5"/>
                     <text x="160" y="198" text-anchor="middle" fill="white" font-family="Montserrat, sans-serif" font-weight="700" font-size="10.5" letter-spacing="4.5">FAST FOOD</text>
-                    <line x1="214" y1="194" x2="232" y2="194" stroke="#00a8ff" stroke-width="1.5"/>
+                    <line x1="214" y1="194" x2="232" y2="194" stroke="#0ea5e9" stroke-width="1.5"/>
                 </svg>
             </div>
 
+            <!-- Título semántico accesible -->
+            <h1 class="sr-only">Aurora Burger &amp; More - Fast Food</h1>
+
             <!-- Tagline -->
-            <div class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-aurora-blue/10 border border-aurora-blue/35 text-[11px] text-sky-300 font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-aurora-blue animate-pulse"></span>
-                Realizamos nuestros mismos panes
+            <div class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-aurora-cyan/10 border border-aurora-cyan/30 text-[11px] text-cyan-200 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-aurora-cyan animate-pulse"></span>
+                Realizamos nuestros mismos panes.
             </div>
         </header>
 
@@ -158,7 +161,7 @@
                     id="searchInput"
                     type="text"
                     placeholder="Buscar plato o ingrediente (ej. tocineta, perro, maíz)..."
-                    class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-aurora-card/90 border border-slate-800 focus:border-aurora-blue/70 focus:outline-none text-xs text-white placeholder-slate-500 transition-colors"
+                    class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-aurora-surface border border-slate-800 focus:border-aurora-cyan/70 focus:outline-none text-xs text-white placeholder-slate-500 transition-colors"
                 />
                 <button id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Limpiar búsqueda" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1">
                     ✕
@@ -167,30 +170,30 @@
         </div>
 
         <!-- PESTAÑAS DE CATEGORÍAS (STICKY + SCROLL HORIZONTAL) -->
-        <nav class="sticky top-0 z-30 bg-[#080b10]/92 backdrop-blur-md py-3 -mx-4 px-4 border-y border-slate-800/80">
+        <nav class="sticky top-0 z-30 bg-[#05070a]/92 backdrop-blur-md py-3 -mx-4 px-4 border-y border-slate-800/80">
             <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar">
-                <button data-cat="all" class="cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-blue text-slate-950 shadow-[0_0_12px_rgba(0,168,255,0.45)]">
+                <button data-cat="all" class="cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-cyan text-slate-950 shadow-[0_0_12px_rgba(0,229,255,0.45)]">
                     Todo
                 </button>
-                <button data-cat="perros" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
-                    🌭 Perros
+                <button data-cat="perros" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
+                    🌭 Perros Calientes
                 </button>
-                <button data-cat="limosinas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
-                    🥖 Limosinas
-                </button>
-                <button data-cat="hamburguesas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                <button data-cat="hamburguesas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
                     🍔 Hamburguesas
                 </button>
-                <button data-cat="salchipapas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                <button data-cat="pepitos" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
+                    🥖 Pepitos
+                </button>
+                <button data-cat="salchipapas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
                     🍟 Salchipapas
                 </button>
-                <button data-cat="enrollados" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
-                    🌯 Enrollados
+                <button data-cat="papas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
+                    🥔 Ración de Papas
                 </button>
-                <button data-cat="adicionales" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                <button data-cat="adicionales" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
                     ➕ Adicionales
                 </button>
-                <button data-cat="bebidas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                <button data-cat="bebidas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50">
                     🥤 Bebidas
                 </button>
             </div>
@@ -204,20 +207,20 @@
         <!-- FOOTER: SÍGUENOS Y CONTACTO -->
         <footer class="mt-12 pt-8 pb-6 border-t border-slate-800/80 text-center">
             <div class="flex items-center justify-center gap-3 mb-3">
-                <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-aurora-blue"></div>
-                <svg class="w-4 h-4 text-aurora-blue" viewBox="0 0 24 24" fill="currentColor">
+                <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-aurora-cyan"></div>
+                <svg class="w-4 h-4 text-aurora-cyan" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
                 </svg>
-                <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-aurora-blue"></div>
+                <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-aurora-cyan"></div>
             </div>
 
             <h3 class="font-display font-extrabold text-sm tracking-wider uppercase text-white">Síguenos y Contacto</h3>
-            <p class="text-xs text-slate-400 mt-1 mb-5">aurora burger &amp; more</p>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Aurora Burger &amp; More</p>
 
             <div class="flex justify-center gap-5 flex-wrap">
                 <!-- Instagram -->
-                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('Instagram: aurora burger & more')" class="group flex flex-col items-center gap-1.5">
-                    <div class="w-12 h-12 rounded-2xl bg-aurora-card border border-aurora-blue/35 flex items-center justify-center text-aurora-blue group-hover:bg-aurora-blue group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,168,255,0.15)]">
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('Instagram: Aurora Burger & More')" class="group flex flex-col items-center gap-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-aurora-surface border border-aurora-cyan/35 flex items-center justify-center text-aurora-cyan group-hover:bg-aurora-cyan group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,229,255,0.15)]">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
@@ -228,8 +231,8 @@
                 </a>
 
                 <!-- Facebook -->
-                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('Facebook: aurora burger & more')" class="group flex flex-col items-center gap-1.5">
-                    <div class="w-12 h-12 rounded-2xl bg-aurora-card border border-aurora-blue/35 flex items-center justify-center text-aurora-blue group-hover:bg-aurora-blue group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,168,255,0.15)]">
+                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('Facebook: Aurora Burger & More')" class="group flex flex-col items-center gap-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-aurora-surface border border-aurora-cyan/35 flex items-center justify-center text-aurora-cyan group-hover:bg-aurora-cyan group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,229,255,0.15)]">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
                         </svg>
@@ -238,8 +241,8 @@
                 </a>
 
                 <!-- TikTok -->
-                <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('TikTok: aurora burger & more')" class="group flex flex-col items-center gap-1.5">
-                    <div class="w-12 h-12 rounded-2xl bg-aurora-card border border-aurora-blue/35 flex items-center justify-center text-aurora-blue group-hover:bg-aurora-blue group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,168,255,0.15)]">
+                <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('TikTok: Aurora Burger & More')" class="group flex flex-col items-center gap-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-aurora-surface border border-aurora-cyan/35 flex items-center justify-center text-aurora-cyan group-hover:bg-aurora-cyan group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,229,255,0.15)]">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
                         </svg>
@@ -249,16 +252,16 @@
             </div>
 
             <div class="mt-6 text-[10px] text-slate-500 tracking-widest uppercase">
-                Aurora Burger &amp; More • NFC Smart Menu
+                Aurora Burger &amp; More • Fast Food
             </div>
         </footer>
     </div>
 
     <!-- BARRA FLOTANTE DE PEDIDO -->
     <div id="cartBar" class="fixed bottom-4 left-0 right-0 z-40 px-4 transition-transform duration-300 translate-y-28">
-        <div class="max-w-lg mx-auto bg-[#111827]/95 backdrop-blur-md border border-aurora-blue/55 rounded-2xl p-3 shadow-[0_8px_30px_rgba(0,168,255,0.28)] flex items-center justify-between gap-3">
+        <div class="max-w-lg mx-auto bg-[#0b0f17]/95 backdrop-blur-md border border-aurora-cyan/55 rounded-2xl p-3 shadow-[0_8px_30px_rgba(0,229,255,0.24)] flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div id="cartCount" class="w-9 h-9 rounded-xl bg-aurora-blue text-slate-950 font-display font-black flex items-center justify-center text-sm shrink-0">
+                <div id="cartCount" class="w-9 h-9 rounded-xl bg-aurora-cyan text-slate-950 font-display font-black flex items-center justify-center text-sm shrink-0">
                     0
                 </div>
                 <div>
@@ -266,7 +269,7 @@
                     <p id="cartTotal" class="font-display font-extrabold text-white text-sm">Ver selección</p>
                 </div>
             </div>
-            <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-xl bg-aurora-blue hover:bg-sky-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shrink-0">
+            <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-xl bg-aurora-cyan hover:bg-cyan-300 text-slate-950 font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shrink-0">
                 Ver Pedido
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
@@ -275,12 +278,12 @@
         </div>
     </div>
 
-    <!-- MODAL: RESUMEN DEL PEDIDO / WHATSAPP -->
+    <!-- MODAL 1: RESUMEN DEL PEDIDO / WHATSAPP -->
     <div id="orderModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
-        <div class="bg-[#0f141f] border border-aurora-blue/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
+        <div class="bg-[#0b0f17] border border-aurora-cyan/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
             <div class="flex justify-between items-center pb-3 border-b border-slate-800">
                 <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2">
-                    <span class="text-aurora-blue">✦</span> Tu Pedido
+                    <span class="text-aurora-cyan">✦</span> Tu Pedido
                 </h3>
                 <button onclick="closeOrderModal()" aria-label="Cerrar carrito" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white">
                     ✕
@@ -293,7 +296,7 @@
 
             <div class="pt-3 border-t border-slate-800 flex justify-between items-center mb-4">
                 <span class="text-sm text-slate-400">Total estimado:</span>
-                <span id="modalTotal" class="font-display font-black text-lg text-aurora-blue">Por confirmar</span>
+                <span id="modalTotal" class="font-display font-black text-lg text-aurora-cyan">Por confirmar</span>
             </div>
 
             <div class="grid grid-cols-3 gap-2">
@@ -307,12 +310,12 @@
         </div>
     </div>
 
-    <!-- MODAL: PERSONALIZAR INGREDIENTES ("🍽️ A tu gusto") -->
+    <!-- MODAL 2: PERSONALIZAR INGREDIENTES ("A tu gusto") -->
     <div id="customizeModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
-        <div class="bg-[#0f141f] border border-aurora-blue/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
+        <div class="bg-[#0b0f17] border border-aurora-cyan/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
             <div class="flex justify-between items-start pb-3 border-b border-slate-800 gap-3">
                 <div>
-                    <p class="text-[10px] font-bold uppercase tracking-widest text-aurora-blue">✦ 🍽️ A tu gusto</p>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-aurora-cyan">✦ A tu gusto</p>
                     <h3 id="customItemName" class="font-display font-extrabold text-lg text-white leading-tight mt-0.5">Producto</h3>
                 </div>
                 <button onclick="closeCustomizeModal()" aria-label="Cerrar personalización" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white shrink-0">
@@ -327,22 +330,47 @@
 
             <div class="mt-3">
                 <label for="customNoteInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Nota opcional:</label>
-                <input id="customNoteInput" type="text" placeholder="Ej: poca salsa, sin sal, bien cocida..." class="w-full px-3 py-2.5 rounded-xl bg-[#080b10] border border-slate-800 focus:border-aurora-blue/60 focus:outline-none text-xs text-white placeholder-slate-500">
+                <input id="customNoteInput" type="text" placeholder="Ej: bien cocido, salsas aparte, sin sal..." class="w-full px-3 py-2.5 rounded-xl bg-[#05070a] border border-slate-800 focus:border-aurora-cyan/60 focus:outline-none text-xs text-white placeholder-slate-500">
             </div>
 
             <div class="mt-4 grid grid-cols-3 gap-2">
                 <button onclick="closeCustomizeModal()" class="col-span-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors">
                     Cancelar
                 </button>
-                <button onclick="confirmCustomOrder()" class="col-span-2 py-3 rounded-xl bg-aurora-blue hover:bg-sky-400 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider transition-colors">
+                <button onclick="confirmCustomOrder()" class="col-span-2 py-3 rounded-xl bg-aurora-cyan hover:bg-cyan-300 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider transition-colors">
                     Agregar al pedido
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- MODAL 3: SELECCIÓN DE PLATO PARA ADICIONALES ("¿Dónde quieres agregarlo?") -->
+    <div id="addonModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
+        <div class="bg-[#0b0f17] border border-aurora-cyan/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
+            <div class="flex justify-between items-start pb-3 border-b border-slate-800 gap-3">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-aurora-cyan">✦ Personaliza tu extra</p>
+                    <h3 id="addonModalTitle" class="font-display font-extrabold text-lg text-white leading-tight mt-0.5">¿Dónde agregamos este adicional?</h3>
+                </div>
+                <button onclick="closeAddonModal()" aria-label="Cerrar selección de adicional" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-3 mb-3">Elige en qué plato del carrito quieres agregarlo o si lo prefieres aparte:</p>
+
+            <div id="addonTargetList" class="max-h-60 overflow-y-auto space-y-2 pr-1">
+                <!-- Botones dinámicos de platos en el carrito + Aparte -->
+            </div>
+
+            <button onclick="closeAddonModal()" class="mt-4 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors">
+                Cancelar
+            </button>
+        </div>
+    </div>
+
     <!-- TOAST DE NOTIFICACIÓN -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-aurora-blue text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-aurora-cyan text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
         Mensaje
     </div>
 
@@ -357,14 +385,15 @@
 
         /**
          * =========================================================================
-         * DATOS DEL MENÚ - EDITAR PRECIOS AQUÍ (`price: 0` = placeholder)
+         * DATOS DEL MENÚ - 7 CATEGORÍAS EXACTAS (`price: 0` = "Consultar")
          * =========================================================================
          */
         const MENU_DATA = [
             {
                 id: "perros",
-                title: "Perros",
+                title: "Perros Calientes",
                 icon: "🌭",
+                isMainDish: true,
                 note: "Realizamos nuestros mismos panes.",
                 items: [
                     {
@@ -400,35 +429,10 @@
                 ]
             },
             {
-                id: "limosinas",
-                title: "Limosinas",
-                icon: "🥖",
-                note: "Realizamos nuestros mismos panes.",
-                items: [
-                    {
-                        id: "l1",
-                        name: "Limosina 30cm",
-                        desc: "Pan 30cm, carne, pollo, tocineta, cebolla, lechuga, ensalada, papita rallada, maíz, jamón, queso amarillo rallado.",
-                        price: 0
-                    },
-                    {
-                        id: "l2",
-                        name: "Limosina 60cm",
-                        desc: "Pan 60cm, carne, pollo, chuleta de cerdo, tocineta, cebolla, lechuga, ensalada, papita rallada, maíz, queso amarillo rallado.",
-                        price: 0
-                    },
-                    {
-                        id: "l3",
-                        name: "Limosina de 1 Metro",
-                        desc: "Pan 1 metro, carne, pollo, chuleta de cerdo, tocineta, chorizo, huevo, aguacate, cebolla, lechuga, ensalada, papita rallada, maíz, queso amarillo.",
-                        price: 0
-                    }
-                ]
-            },
-            {
                 id: "hamburguesas",
                 title: "Hamburguesas",
                 icon: "🍔",
+                isMainDish: true,
                 note: "Realizamos nuestros mismos panes.",
                 items: [
                     {
@@ -470,7 +474,34 @@
                     {
                         id: "h7",
                         name: "Hamburguesa Triple",
-                        desc: "Pan, chuleta de cerdo ahumada, carne, pollo (o como el cliente desee), cebolla, lechuga, tomate, papita rallada, jamón, papas fritas y queso fundido.",
+                        desc: "Pan, chuleta de cerdo ahumada, carne, pollo, cebolla, lechuga, tomate, papita rallada, jamón, papas fritas y queso fundido.",
+                        price: 0
+                    }
+                ]
+            },
+            {
+                id: "pepitos",
+                title: "Pepitos",
+                icon: "🥖",
+                isMainDish: true,
+                note: "Realizamos nuestros mismos panes.",
+                items: [
+                    {
+                        id: "pe1",
+                        name: "Pepito 30cm",
+                        desc: "Pan 30cm, carne, pollo, tocineta, cebolla, lechuga, ensalada, papita rallada, maíz, jamón, queso amarillo rallado.",
+                        price: 0
+                    },
+                    {
+                        id: "pe2",
+                        name: "Pepito 60cm",
+                        desc: "Pan 60cm, carne, pollo, chuleta de cerdo, tocineta, cebolla, lechuga, ensalada, papita rallada, maíz, queso amarillo rallado.",
+                        price: 0
+                    },
+                    {
+                        id: "pe3",
+                        name: "Pepito de 1 Metro",
+                        desc: "Pan 1 metro, carne, pollo, chuleta de cerdo, tocineta, chorizo, huevo, aguacate, cebolla, lechuga, ensalada, papita rallada, maíz, queso amarillo.",
                         price: 0
                     }
                 ]
@@ -479,10 +510,11 @@
                 id: "salchipapas",
                 title: "Salchipapas",
                 icon: "🍟",
+                isMainDish: true,
                 items: [
                     {
                         id: "s1",
-                        name: "Salchipapa",
+                        name: "Salchipapa Clásica",
                         desc: "Papas fritas, salchichas, maíz y queso mozzarella fundido.",
                         price: 0
                     },
@@ -507,41 +539,35 @@
                 ]
             },
             {
-                id: "enrollados",
-                title: "Enrollados",
-                icon: "🌯",
-                note: "Realizamos nuestros mismos panes.",
+                id: "papas",
+                title: "Ración de Papas",
+                icon: "🥔",
+                isMainDish: false,
                 items: [
-                    {
-                        id: "e1",
-                        name: "Enrollado Mixto",
-                        desc: "Pan árabe, (proteína) carne, pollo, cebolla, lechuga, tomate, papita rallada, queso amarillo, queso pecorino.",
-                        price: 0
-                    },
-                    {
-                        id: "e2",
-                        name: "Enrollado Full",
-                        desc: "Pan árabe, mixto carne, pollo, chuleta ahumada, tocineta, cebolla, lechuga, tomate, papita rallada, jamón, queso amarillo, queso pecorino.",
-                        price: 0
-                    }
+                    { id: "rp1", name: "Ración de Papas Fritas 300gr", desc: "Papas fritas crujientes con salsa a elección.", price: 0 },
+                    { id: "rp2", name: "Ración de Papas con Queso", desc: "Papas fritas cubiertas con queso fundido.", price: 0 },
+                    { id: "rp3", name: "Ración de Papas Full", desc: "Papas fritas, tocineta, maíz y queso mozzarella fundido.", price: 0 }
                 ]
             },
             {
                 id: "adicionales",
                 title: "Adicionales",
                 icon: "➕",
+                isMainDish: false,
                 items: [
-                    { id: "a1", name: "Papas Fritas 300gr", desc: "", price: 0 },
-                    { id: "a2", name: "Huevos", desc: "", price: 0 },
-                    { id: "a3", name: "Jamón", desc: "", price: 0 },
-                    { id: "a4", name: "Queso", desc: "", price: 0 },
-                    { id: "a5", name: "Tocineta", desc: "", price: 0 }
+                    { id: "a1", name: "Tocineta extra", desc: "", price: 0 },
+                    { id: "a2", name: "Queso amarillo extra", desc: "", price: 0 },
+                    { id: "a3", name: "Huevo extra", desc: "", price: 0 },
+                    { id: "a4", name: "Jamón extra", desc: "", price: 0 },
+                    { id: "a5", name: "Carne extra", desc: "", price: 0 },
+                    { id: "a6", name: "Papas Fritas extra", desc: "", price: 0 }
                 ]
             },
             {
                 id: "bebidas",
                 title: "Bebidas",
                 icon: "🥤",
+                isMainDish: false,
                 items: [
                     { id: "b1", name: "Refresco Botellita 355ml", desc: "", price: 0 },
                     { id: "b2", name: "Pepsi 1 LT", desc: "", price: 0 },
@@ -558,6 +584,7 @@
         let currentCategory = 'all';
         let searchQuery = '';
         let currentCustomItemId = null;
+        let pendingAddonItem = null;
 
         // Extraer ingredientes desde la descripción
         function parseIngredients(desc) {
@@ -568,6 +595,48 @@
                 .split(',')
                 .map(i => i.trim())
                 .filter(Boolean);
+        }
+
+        // Buscar producto y su categoría por ID
+        function findItemWithCategory(id) {
+            for (const sec of MENU_DATA) {
+                const found = sec.items.find(i => i.id === id);
+                if (found) return { item: found, category: sec };
+            }
+            return null;
+        }
+
+        function getItemTotalQty(baseId) {
+            return Object.values(cart)
+                .filter(entry => entry.baseId === baseId)
+                .reduce((acc, entry) => acc + entry.qty, 0);
+        }
+
+        // Manejar el toque en el botón "+" de cualquier tarjeta
+        function handleItemAdd(id) {
+            const found = findItemWithCategory(id);
+            if (!found) return;
+            const { item, category } = found;
+
+            // 1. Platos principales con ingredientes -> Modal "A tu gusto"
+            if (category.isMainDish && parseIngredients(item.desc).length > 0) {
+                openCustomizeModal(id);
+                return;
+            }
+
+            // 2. Adicionales que NO sean papas fritas -> Modal "¿Dónde quieres agregarlo?" si hay platos principales
+            const isFries = item.name.toLowerCase().includes('papa');
+            if (category.id === 'adicionales' && !isFries) {
+                const mainItemsInCart = Object.values(cart).filter(entry => entry.isMainDish);
+                if (mainItemsInCart.length > 0) {
+                    openAddonModal(item, mainItemsInCart);
+                    return;
+                }
+            }
+
+            // 3. Resto de productos (papas, bebidas o adicionales sin platos principales) -> Agregar directo
+            addToCart(id);
+            showToast(`Agregado: ${item.name}`);
         }
 
         // Renderizar menú filtrado por categoría y búsqueda
@@ -592,9 +661,9 @@
 
             if (filteredSections.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-10 px-4 rounded-2xl border border-slate-800 bg-aurora-card/60">
+                    <div class="text-center py-10 px-4 rounded-2xl border border-slate-800 bg-aurora-surface/60">
                         <p class="text-sm text-slate-300 font-semibold">No encontramos resultados para "${searchQuery}"</p>
-                        <button onclick="clearSearch()" class="mt-3 px-4 py-1.5 rounded-full bg-aurora-blue/15 text-aurora-blue border border-aurora-blue/35 text-xs font-semibold">
+                        <button onclick="clearSearch()" class="mt-3 px-4 py-1.5 rounded-full bg-aurora-cyan/15 text-aurora-cyan border border-aurora-cyan/35 text-xs font-semibold">
                             Ver todo el menú
                         </button>
                     </div>
@@ -604,36 +673,33 @@
 
             filteredSections.forEach(section => {
                 const sectionEl = document.createElement('section');
-                sectionEl.className = 'deco-frame rounded-2xl bg-aurora-card/75 p-4 backdrop-blur-sm';
+                sectionEl.className = 'deco-frame rounded-2xl bg-aurora-surface/80 p-4 backdrop-blur-sm';
 
                 const itemsHtml = section.items.map(item => {
                     const qty = getItemTotalQty(item.id);
-                    const hasIngredients = parseIngredients(item.desc).length > 0;
-                    const priceText = item.price > 0 ? `$${item.price.toFixed(2)}` : '';
+                    const priceHtml = item.price > 0
+                        ? `<div class="flex items-center gap-2 mt-2"><span class="font-display font-bold text-aurora-cyan text-sm">$${item.price.toFixed(2)}</span></div>`
+                        : '';
 
                     return `
-                        <div class="card-neon rounded-xl bg-[#0a0f18] border border-slate-800/90 p-3.5 transition-all flex justify-between items-center gap-3">
+                        <div class="card-neon rounded-xl bg-[#070b12] border border-slate-800/90 p-3.5 transition-all flex justify-between items-center gap-3">
                             <div class="flex-1 min-w-0">
                                 <h3 class="font-display font-bold text-sm text-white leading-snug">${item.name}</h3>
                                 ${item.desc ? `<p class="text-xs text-slate-400 mt-1 leading-relaxed">${item.desc}</p>` : ''}
-                                ${priceText ? `
-                                <div class="flex items-center gap-2 mt-2">
-                                    <span class="font-display font-extrabold text-aurora-blue text-sm">${priceText}</span>
-                                </div>
-                                ` : ''}
+                                ${priceHtml}
                             </div>
 
-                            <!-- Botón rápido + / Contador -->
+                            <!-- Botón circular "+" / Contador -->
                             <div class="shrink-0">
                                 ${qty === 0 ? `
-                                    <button onclick="${hasIngredients ? `openCustomizeModal('${item.id}')` : `addToCart('${item.id}')`}" aria-label="Agregar ${item.name}" class="w-9 h-9 rounded-xl bg-aurora-blue/15 hover:bg-aurora-blue text-aurora-blue hover:text-slate-950 border border-aurora-blue/40 flex items-center justify-center font-bold text-lg transition-all active:scale-90">
+                                    <button onclick="handleItemAdd('${item.id}')" aria-label="Agregar ${item.name}" class="w-10 h-10 rounded-full bg-aurora-cyan/15 hover:bg-aurora-cyan text-aurora-cyan hover:text-slate-950 border border-aurora-cyan/45 flex items-center justify-center font-bold text-lg transition-all active:scale-90">
                                         +
                                     </button>
                                 ` : `
-                                    <div class="flex items-center gap-1.5 bg-slate-900 border border-aurora-blue/50 rounded-xl p-1">
-                                        <button onclick="removeLastOfItem('${item.id}')" class="w-6 h-6 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center justify-center">-</button>
+                                    <div class="flex items-center gap-1.5 bg-slate-900 border border-aurora-cyan/50 rounded-full p-1">
+                                        <button onclick="removeLastOfItem('${item.id}')" aria-label="Quitar uno" class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center">-</button>
                                         <span class="text-xs font-bold text-white px-1">${qty}</span>
-                                        <button onclick="${hasIngredients ? `openCustomizeModal('${item.id}')` : `addToCart('${item.id}')`}" class="w-6 h-6 rounded-lg bg-aurora-blue text-slate-950 text-xs font-bold flex items-center justify-center">+</button>
+                                        <button onclick="handleItemAdd('${item.id}')" aria-label="Agregar otro" class="w-6 h-6 rounded-full bg-aurora-cyan text-slate-950 text-xs font-bold flex items-center justify-center">+</button>
                                     </div>
                                 `}
                             </div>
@@ -647,10 +713,10 @@
                             <span class="text-lg">${section.icon}</span>
                             <h2 class="font-display font-extrabold text-base uppercase tracking-wide text-white">${section.title}</h2>
                         </div>
-                        <span class="text-[10px] text-aurora-blue/80 font-semibold uppercase tracking-widest">${section.items.length} opciones</span>
+                        <span class="text-[10px] text-aurora-cyan/80 font-semibold uppercase tracking-widest">${section.items.length} opciones</span>
                     </div>
                     ${section.note ? `
-                        <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-aurora-blue/10 border border-aurora-blue/25 text-[11px] text-sky-300 font-medium">
+                        <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-aurora-cyan/10 border border-aurora-cyan/25 text-[11px] text-cyan-200 font-medium">
                             <span>✦</span> ${section.note}
                         </div>
                     ` : ''}
@@ -685,33 +751,21 @@
             if (!btn) return;
 
             document.querySelectorAll('.cat-btn').forEach(b => {
-                b.className = 'cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50';
+                b.className = 'cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-surface text-slate-300 border border-slate-800 hover:border-aurora-cyan/50';
             });
 
-            btn.className = 'cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-blue text-slate-950 shadow-[0_0_12px_rgba(0,168,255,0.45)]';
+            btn.className = 'cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-cyan text-slate-950 shadow-[0_0_12px_rgba(0,229,255,0.45)]';
             currentCategory = btn.dataset.cat;
             renderMenu(currentCategory);
         });
 
-        // Buscar producto por ID
-        function findItem(id) {
-            for (const sec of MENU_DATA) {
-                const found = sec.items.find(i => i.id === id);
-                if (found) return found;
-            }
-            return null;
-        }
-
-        function getItemTotalQty(baseId) {
-            return Object.values(cart)
-                .filter(entry => entry.baseId === baseId)
-                .reduce((acc, entry) => acc + entry.qty, 0);
-        }
-
-        // Modal de personalización "A tu gusto"
+        // =========================================================================
+        // MODAL "A TU GUSTO" (Exclusión de ingredientes + nota)
+        // =========================================================================
         function openCustomizeModal(id) {
-            const item = findItem(id);
-            if (!item) return;
+            const found = findItemWithCategory(id);
+            if (!found) return;
+            const { item } = found;
 
             currentCustomItemId = id;
             document.getElementById('customItemName').textContent = item.name;
@@ -720,9 +774,9 @@
             const ingredients = parseIngredients(item.desc);
             const list = document.getElementById('customIngredientsList');
             list.innerHTML = ingredients.map(ing => `
-                <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#080b10] border border-slate-800 cursor-pointer hover:border-aurora-blue/45 transition-colors">
+                <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#05070a] border border-slate-800 cursor-pointer hover:border-aurora-cyan/45 transition-colors">
                     <span class="text-xs text-slate-200">${ing}</span>
-                    <input type="checkbox" checked data-ingredient="${ing.replace(/"/g, '&quot;')}" class="w-4 h-4 accent-[#00a8ff] rounded">
+                    <input type="checkbox" checked data-ingredient="${ing.replace(/"/g, '&quot;')}" class="w-4 h-4 accent-[#00e5ff] rounded">
                 </label>
             `).join('');
 
@@ -752,19 +806,82 @@
             showToast(removed.length || note ? 'Agregado a tu gusto' : 'Agregado al pedido');
         }
 
-        // Gestión del carrito
-        function addToCart(id, removed = [], note = '') {
-            const item = findItem(id);
-            if (!item) return;
+        // =========================================================================
+        // MODAL "¿DÓNDE QUIERES AGREGARLO?" (Para Adicionales que no son papas)
+        // =========================================================================
+        function openAddonModal(addonItem, mainItemsInCart) {
+            pendingAddonItem = addonItem;
+            document.getElementById('addonModalTitle').textContent = `¿Dónde agregamos "${addonItem.name}"?`;
 
+            const list = document.getElementById('addonTargetList');
+            list.innerHTML = '';
+
+            // Crear un botón por cada plato principal en el carrito
+            mainItemsInCart.forEach(target => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left px-4 py-3 rounded-xl bg-[#05070a] border border-aurora-cyan/35 hover:border-aurora-cyan hover:bg-aurora-cyan/10 text-sm text-white font-semibold transition-all flex items-center justify-between gap-2';
+                btn.innerHTML = `
+                    <span class="truncate">En: ${target.name}</span>
+                    <span class="text-aurora-cyan text-xs shrink-0">Elegir →</span>
+                `;
+                btn.onclick = () => confirmAddonTarget(`en: ${target.name}`);
+                list.appendChild(btn);
+            });
+
+            // Opción Aparte (por separado)
+            const aparteBtn = document.createElement('button');
+            aparteBtn.type = 'button';
+            aparteBtn.className = 'w-full text-left px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 hover:border-slate-500 text-sm text-slate-300 font-medium transition-all';
+            aparteBtn.textContent = 'Aparte (por separado)';
+            aparteBtn.onclick = () => confirmAddonTarget('Aparte');
+            list.appendChild(aparteBtn);
+
+            const modal = document.getElementById('addonModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddonModal() {
+            const modal = document.getElementById('addonModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingAddonItem = null;
+        }
+
+        function confirmAddonTarget(targetLabel) {
+            if (!pendingAddonItem) return;
+            const addon = pendingAddonItem;
+            addToCart(addon.id, [], '', targetLabel);
+            closeAddonModal();
+            showToast(`${addon.name} (${targetLabel})`);
+        }
+
+        // =========================================================================
+        // GESTIÓN DEL CARRITO
+        // =========================================================================
+        function addToCart(id, removed = [], note = '', targetLabel = '') {
+            const found = findItemWithCategory(id);
+            if (!found) return;
+            const { item, category } = found;
+
+            const displayName = targetLabel ? `${item.name} (${targetLabel})` : item.name;
             const customParts = [];
             if (removed.length > 0) customParts.push(`Sin: ${removed.join(', ')}`);
             if (note) customParts.push(`Nota: ${note}`);
             const customLabel = customParts.join(' | ');
-            const cartKey = customLabel ? `${id}__${customLabel}` : id;
+            const cartKey = `${id}__${targetLabel}__${customLabel}`;
 
             if (!cart[cartKey]) {
-                cart[cartKey] = { ...item, cartKey, baseId: id, customLabel, qty: 0 };
+                cart[cartKey] = {
+                    ...item,
+                    name: displayName,
+                    cartKey,
+                    baseId: id,
+                    isMainDish: Boolean(category.isMainDish),
+                    customLabel,
+                    qty: 0
+                };
             }
             cart[cartKey].qty += 1;
             updateCartUI();
@@ -845,16 +962,16 @@
             }
 
             list.innerHTML = items.map(item => `
-                <div class="flex justify-between items-center bg-[#080b10] p-3 rounded-xl border border-slate-800 gap-2">
+                <div class="flex justify-between items-center bg-[#05070a] p-3 rounded-xl border border-slate-800 gap-2">
                     <div class="flex-1 min-w-0">
-                        <p class="text-xs font-bold text-white">${item.name}</p>
+                        <p class="text-xs font-bold text-white leading-snug">${item.name}</p>
                         ${item.customLabel ? `<p class="text-[11px] text-amber-300/90 mt-0.5 leading-snug">${item.customLabel}</p>` : ''}
-                        <p class="text-[11px] text-aurora-blue font-semibold mt-0.5">${item.price > 0 ? `$${(item.price * item.qty).toFixed(2)}` : 'Precio por confirmar'}</p>
+                        <p class="text-[11px] text-aurora-cyan font-semibold mt-0.5">${item.price > 0 ? `$${(item.price * item.qty).toFixed(2)}` : 'Precio por confirmar'}</p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <button onclick="removeFromCart('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold">-</button>
                         <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                        <button onclick="addCartEntry('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-aurora-blue text-slate-950 text-xs font-bold">+</button>
+                        <button onclick="addCartEntry('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-aurora-cyan text-slate-950 text-xs font-bold">+</button>
                     </div>
                 </div>
             `).join('');
