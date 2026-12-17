@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aurora Burger & More | Menú Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        aurora: {
+                            bg: '#080b10',
+                            card: '#0f141f',
+                            border: '#1e293b',
+                            blue: '#00a8ff',
+                            electric: '#1d9bf0',
+                            glow: 'rgba(0, 168, 255, 0.35)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo oscuro con degradado radial neón sutil */
+        body {
+            background-color: #080b10;
+            background-image: radial-gradient(circle at 50% 10%, #131c2e 0%, #080b10 65%);
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ocultar barra de scroll en pestañas horizontales */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Efecto neón sutil en logo */
+        .neon-glow {
+            filter: drop-shadow(0 0 10px rgba(0, 168, 255, 0.45));
+        }
+
+        .card-neon:hover {
+            border-color: rgba(0, 168, 255, 0.5);
+            box-shadow: 0 0 18px rgba(0, 168, 255, 0.14);
+        }
+
+        /* Marco geométrico estilo menú impreso */
+        .deco-frame {
+            position: relative;
+            border: 1px solid rgba(29, 155, 240, 0.28);
+            box-shadow: inset 0 0 24px rgba(0, 168, 255, 0.03);
+        }
+        .deco-frame::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(29, 155, 240, 0.12);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28 antialiased selection:bg-aurora-blue selection:text-slate-950">
+
+    <!-- Contenedor principal móvil optimizado para tarjeta NFC -->
+    <div class="max-w-lg mx-auto min-h-screen relative px-4 pt-5 sm:border-x sm:border-slate-800/70">
+
+        <!-- Detalles geométricos superiores -->
+        <div class="flex justify-between items-center text-aurora-blue/60 mb-1 px-1 pointer-events-none">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+            <div class="h-[1px] flex-1 mx-3 bg-gradient-to-r from-transparent via-aurora-blue/40 to-transparent"></div>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-slate-400 font-semibold">Haz tu Pedido</span>
+            <div class="h-[1px] flex-1 mx-3 bg-gradient-to-r from-transparent via-aurora-blue/40 to-transparent"></div>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+        </div>
+
+        <!-- HEADER / LOGO SVG AURORA BURGER & MORE -->
+        <header class="text-center pt-2 pb-5">
+            <div class="inline-block relative">
+                <svg class="w-64 h-44 mx-auto neon-glow" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aurora Burger and More - Fast Food">
+                    <defs>
+                        <linearGradient id="blueGrad" x1="60" y1="20" x2="250" y2="120" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#00a8ff"/>
+                            <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Arco creciente azul -->
+                    <path d="M84 108C79 70 106 34 146 28C184 22 218 46 227 80C214 52 183 35 149 40C112 45 88 75 84 108Z" fill="url(#blueGrad)"/>
+                    <!-- Pan superior hamburguesa -->
+                    <path d="M114 82C114 63 132 50 156 50C180 50 198 63 198 82C198 85 195 87 192 87H120C117 87 114 85 114 82Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Semillas de sésamo -->
+                    <ellipse cx="142" cy="63" rx="3" ry="1.5" transform="rotate(-15 142 63)" fill="white"/>
+                    <ellipse cx="160" cy="60" rx="3" ry="1.5" transform="rotate(10 160 60)" fill="white"/>
+                    <ellipse cx="174" cy="68" rx="3" ry="1.5" transform="rotate(20 174 68)" fill="white"/>
+                    <ellipse cx="133" cy="73" rx="3" ry="1.5" transform="rotate(-10 133 73)" fill="white"/>
+                    <ellipse cx="154" cy="73" rx="3" ry="1.5" fill="white"/>
+                    <!-- Lechuga ondulada azul -->
+                    <path d="M111 95C116 91 121 91 126 95C131 99 136 99 141 95C146 91 151 91 156 95C161 99 166 99 171 95C176 91 181 91 186 95C191 99 196 99 201 95" stroke="#00a8ff" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Carne blanca -->
+                    <rect x="114" y="102" width="84" height="6" rx="3" stroke="white" stroke-width="3"/>
+                    <!-- Pan inferior azul -->
+                    <path d="M116 112H196V115C196 118.5 193 121 189.5 121H122.5C119 121 116 118.5 116 115V112Z" stroke="#00a8ff" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- Destello estrella 4 puntas derecha -->
+                    <path d="M238 66L242 84L260 88L242 92L238 110L234 92L216 88L234 84L238 66Z" fill="url(#blueGrad)"/>
+                    <!-- Texto AURORA -->
+                    <text x="160" y="158" text-anchor="middle" fill="white" font-family="Montserrat, sans-serif" font-weight="900" font-style="italic" font-size="44" letter-spacing="2">AURORA</text>
+                    <!-- Destello azul sobre la última A -->
+                    <path d="M245 157C258 148 273 143 288 141C275 147 262 153 245 157Z" fill="#00a8ff"/>
+                    <!-- Subtítulo BURGER & MORE -->
+                    <line x1="48" y1="175" x2="72" y2="175" stroke="#00a8ff" stroke-width="1.5"/>
+                    <text x="160" y="180" text-anchor="middle" fill="#00a8ff" font-family="Montserrat, sans-serif" font-weight="700" font-size="13.5" letter-spacing="3.5">BURGER &amp; MORE</text>
+                    <line x1="248" y1="175" x2="272" y2="175" stroke="#00a8ff" stroke-width="1.5"/>
+                    <!-- Subtítulo FAST FOOD -->
+                    <line x1="88" y1="194" x2="106" y2="194" stroke="#00a8ff" stroke-width="1.5"/>
+                    <text x="160" y="198" text-anchor="middle" fill="white" font-family="Montserrat, sans-serif" font-weight="700" font-size="10.5" letter-spacing="4.5">FAST FOOD</text>
+                    <line x1="214" y1="194" x2="232" y2="194" stroke="#00a8ff" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- Tagline -->
+            <div class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-aurora-blue/10 border border-aurora-blue/35 text-[11px] text-sky-300 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-aurora-blue animate-pulse"></span>
+                Realizamos nuestros mismos panes
+            </div>
+        </header>
+
+        <!-- BUSCADOR RÁPIDO -->
+        <div class="mb-3">
+            <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Buscar plato o ingrediente (ej. tocineta, perro, maíz)..."
+                    class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-aurora-card/90 border border-slate-800 focus:border-aurora-blue/70 focus:outline-none text-xs text-white placeholder-slate-500 transition-colors"
+                />
+                <button id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Limpiar búsqueda" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- PESTAÑAS DE CATEGORÍAS (STICKY + SCROLL HORIZONTAL) -->
+        <nav class="sticky top-0 z-30 bg-[#080b10]/92 backdrop-blur-md py-3 -mx-4 px-4 border-y border-slate-800/80">
+            <div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar">
+                <button data-cat="all" class="cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-blue text-slate-950 shadow-[0_0_12px_rgba(0,168,255,0.45)]">
+                    Todo
+                </button>
+                <button data-cat="perros" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    🌭 Perros
+                </button>
+                <button data-cat="limosinas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    🥖 Limosinas
+                </button>
+                <button data-cat="hamburguesas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    🍔 Hamburguesas
+                </button>
+                <button data-cat="salchipapas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    🍟 Salchipapas
+                </button>
+                <button data-cat="enrollados" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    🌯 Enrollados
+                </button>
+                <button data-cat="adicionales" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    ➕ Adicionales
+                </button>
+                <button data-cat="bebidas" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50">
+                    🥤 Bebidas
+                </button>
+            </div>
+        </nav>
+
+        <!-- CONTENEDOR DEL MENÚ -->
+        <main id="menuContainer" class="mt-5 space-y-6">
+            <!-- Renderizado dinámico desde MENU_DATA -->
+        </main>
+
+        <!-- FOOTER: SÍGUENOS Y CONTACTO -->
+        <footer class="mt-12 pt-8 pb-6 border-t border-slate-800/80 text-center">
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-aurora-blue"></div>
+                <svg class="w-4 h-4 text-aurora-blue" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                </svg>
+                <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-aurora-blue"></div>
+            </div>
+
+            <h3 class="font-display font-extrabold text-sm tracking-wider uppercase text-white">Síguenos y Contacto</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">aurora burger &amp; more</p>
+
+            <div class="flex justify-center gap-5 flex-wrap">
+                <!-- Instagram -->
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('Instagram: aurora burger & more')" class="group flex flex-col items-center gap-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-aurora-card border border-aurora-blue/35 flex items-center justify-center text-aurora-blue group-hover:bg-aurora-blue group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,168,255,0.15)]">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] text-slate-400 group-hover:text-white">Instagram</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('Facebook: aurora burger & more')" class="group flex flex-col items-center gap-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-aurora-card border border-aurora-blue/35 flex items-center justify-center text-aurora-blue group-hover:bg-aurora-blue group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,168,255,0.15)]">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] text-slate-400 group-hover:text-white">Facebook</span>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" onclick="showToast('TikTok: aurora burger & more')" class="group flex flex-col items-center gap-1.5">
+                    <div class="w-12 h-12 rounded-2xl bg-aurora-card border border-aurora-blue/35 flex items-center justify-center text-aurora-blue group-hover:bg-aurora-blue group-hover:text-slate-950 transition-all shadow-[0_0_15px_rgba(0,168,255,0.15)]">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] text-slate-400 group-hover:text-white">TikTok</span>
+                </a>
+            </div>
+
+            <div class="mt-6 text-[10px] text-slate-500 tracking-widest uppercase">
+                Aurora Burger &amp; More • NFC Smart Menu
+            </div>
+        </footer>
+    </div>
+
+    <!-- BARRA FLOTANTE DE PEDIDO -->
+    <div id="cartBar" class="fixed bottom-4 left-0 right-0 z-40 px-4 transition-transform duration-300 translate-y-28">
+        <div class="max-w-lg mx-auto bg-[#111827]/95 backdrop-blur-md border border-aurora-blue/55 rounded-2xl p-3 shadow-[0_8px_30px_rgba(0,168,255,0.28)] flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div id="cartCount" class="w-9 h-9 rounded-xl bg-aurora-blue text-slate-950 font-display font-black flex items-center justify-center text-sm shrink-0">
+                    0
+                </div>
+                <div>
+                    <p class="text-[11px] text-slate-400 leading-tight">En tu pedido</p>
+                    <p id="cartTotal" class="font-display font-extrabold text-white text-sm">Ver selección</p>
+                </div>
+            </div>
+            <button onclick="openOrderModal()" class="px-4 py-2.5 rounded-xl bg-aurora-blue hover:bg-sky-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shrink-0">
+                Ver Pedido
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: RESUMEN DEL PEDIDO / WHATSAPP -->
+    <div id="orderModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
+        <div class="bg-[#0f141f] border border-aurora-blue/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                <h3 class="font-display font-extrabold text-lg text-white flex items-center gap-2">
+                    <span class="text-aurora-blue">✦</span> Tu Pedido
+                </h3>
+                <button onclick="closeOrderModal()" aria-label="Cerrar carrito" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white">
+                    ✕
+                </button>
+            </div>
+
+            <div id="orderItemsList" class="my-4 max-h-64 overflow-y-auto space-y-2.5 pr-1">
+                <!-- Items agregados -->
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex justify-between items-center mb-4">
+                <span class="text-sm text-slate-400">Total estimado:</span>
+                <span id="modalTotal" class="font-display font-black text-lg text-aurora-blue">Por confirmar</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="clearCart()" class="col-span-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors">
+                    Vaciar
+                </button>
+                <button onclick="sendWhatsAppOrder()" class="col-span-2 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                    Enviar pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PERSONALIZAR INGREDIENTES ("🍽️ A tu gusto") -->
+    <div id="customizeModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-4">
+        <div class="bg-[#0f141f] border border-aurora-blue/45 w-full max-w-md rounded-3xl p-5 shadow-2xl">
+            <div class="flex justify-between items-start pb-3 border-b border-slate-800 gap-3">
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-aurora-blue">✦ 🍽️ A tu gusto</p>
+                    <h3 id="customItemName" class="font-display font-extrabold text-lg text-white leading-tight mt-0.5">Producto</h3>
+                </div>
+                <button onclick="closeCustomizeModal()" aria-label="Cerrar personalización" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:text-white shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-3 mb-2">Desmarca cualquier ingrediente que <strong class="text-white">no</strong> quieras en tu pedido:</p>
+            <div id="customIngredientsList" class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                <!-- Checkboxes dinámicos -->
+            </div>
+
+            <div class="mt-3">
+                <label for="customNoteInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Nota opcional:</label>
+                <input id="customNoteInput" type="text" placeholder="Ej: poca salsa, sin sal, bien cocida..." class="w-full px-3 py-2.5 rounded-xl bg-[#080b10] border border-slate-800 focus:border-aurora-blue/60 focus:outline-none text-xs text-white placeholder-slate-500">
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-2">
+                <button onclick="closeCustomizeModal()" class="col-span-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors">
+                    Cancelar
+                </button>
+                <button onclick="confirmCustomOrder()" class="col-span-2 py-3 rounded-xl bg-aurora-blue hover:bg-sky-400 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider transition-colors">
+                    Agregar al pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-aurora-blue text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        Mensaje
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * CONFIGURACIÓN DE WHATSAPP
+         * =========================================================================
+         * Formato internacional sin "+" ni espacios: +1 (878) 230-3905
+         */
+        const WHATSAPP_NUMBER = "18782303905";
+
+        /**
+         * =========================================================================
+         * DATOS DEL MENÚ - EDITAR PRECIOS AQUÍ (`price: 0` = placeholder)
+         * =========================================================================
+         */
+        const MENU_DATA = [
+            {
+                id: "perros",
+                title: "Perros",
+                icon: "🌭",
+                note: "Realizamos nuestros mismos panes.",
+                items: [
+                    {
+                        id: "p1",
+                        name: "Perro Sencillo",
+                        desc: "Pan grande, salchicha, cebolla, lechuga, ensalada, papita rallada y queso pecorino.",
+                        price: 0
+                    },
+                    {
+                        id: "p2",
+                        name: "Perro con Huevo",
+                        desc: "Pan grande, salchicha, cebolla, huevo, lechuga, ensalada, papita rallada y queso amarillo rallado.",
+                        price: 0
+                    },
+                    {
+                        id: "p3",
+                        name: "Perro Doble",
+                        desc: "Pan grande, 2 salchichas, cebolla, lechuga, ensalada, papita rallada y queso amarillo.",
+                        price: 0
+                    },
+                    {
+                        id: "p4",
+                        name: "Perro Especial",
+                        desc: "Pan grande, salchicha con tocineta, cebolla, lechuga, ensalada, papita rallada, queso amarillo y maíz.",
+                        price: 0
+                    },
+                    {
+                        id: "p5",
+                        name: "Perro Mixto",
+                        desc: "Pan grande, salchicha con tocineta, proteína, cebolla, lechuga, ensalada, maíz, papita rallada y queso amarillo rallado.",
+                        price: 0
+                    }
+                ]
+            },
+            {
+                id: "limosinas",
+                title: "Limosinas",
+                icon: "🥖",
+                note: "Realizamos nuestros mismos panes.",
+                items: [
+                    {
+                        id: "l1",
+                        name: "Limosina 30cm",
+                        desc: "Pan 30cm, carne, pollo, tocineta, cebolla, lechuga, ensalada, papita rallada, maíz, jamón, queso amarillo rallado.",
+                        price: 0
+                    },
+                    {
+                        id: "l2",
+                        name: "Limosina 60cm",
+                        desc: "Pan 60cm, carne, pollo, chuleta de cerdo, tocineta, cebolla, lechuga, ensalada, papita rallada, maíz, queso amarillo rallado.",
+                        price: 0
+                    },
+                    {
+                        id: "l3",
+                        name: "Limosina de 1 Metro",
+                        desc: "Pan 1 metro, carne, pollo, chuleta de cerdo, tocineta, chorizo, huevo, aguacate, cebolla, lechuga, ensalada, papita rallada, maíz, queso amarillo.",
+                        price: 0
+                    }
+                ]
+            },
+            {
+                id: "hamburguesas",
+                title: "Hamburguesas",
+                icon: "🍔",
+                note: "Realizamos nuestros mismos panes.",
+                items: [
+                    {
+                        id: "h1",
+                        name: "Hamburguesa Sencilla",
+                        desc: "Pan, carne o pollo, cebolla, lechuga, tomate, aguacate, papita rallada y queso pecorino.",
+                        price: 0
+                    },
+                    {
+                        id: "h2",
+                        name: "Hamburguesa Porkis",
+                        desc: "Pan, cebolla, lechuga, tomate, chuleta de cerdo ahumada, aguacate, papita rallada y queso pecorino.",
+                        price: 0
+                    },
+                    {
+                        id: "h3",
+                        name: "Hamburguesa Mixta",
+                        desc: "Pan, cebolla, lechuga, tomate, pollo y carne, jamón, queso amarillo, aguacate, papita rallada y queso pecorino.",
+                        price: 0
+                    },
+                    {
+                        id: "h4",
+                        name: "La Burger Pizza",
+                        desc: "Pan, carne o pollo, cebolla, lechuga, tomate, papita rallada, pepperoni, salsa de pizza y queso mozzarella fundido.",
+                        price: 0
+                    },
+                    {
+                        id: "h5",
+                        name: "Hamburguesa Clásica",
+                        desc: "Pan, carne o pollo, cebolla, lechuga, tomate, papita rallada, papas fritas, queso mozzarella fundido.",
+                        price: 0
+                    },
+                    {
+                        id: "h6",
+                        name: "Hamburguesa La Doble",
+                        desc: "Pan, 2 carne o 2 pollo, tocineta, cebolla, lechuga, tomate, papita rallada, papas fritas y queso amarillo.",
+                        price: 0
+                    },
+                    {
+                        id: "h7",
+                        name: "Hamburguesa Triple",
+                        desc: "Pan, chuleta de cerdo ahumada, carne, pollo (o como el cliente desee), cebolla, lechuga, tomate, papita rallada, jamón, papas fritas y queso fundido.",
+                        price: 0
+                    }
+                ]
+            },
+            {
+                id: "salchipapas",
+                title: "Salchipapas",
+                icon: "🍟",
+                items: [
+                    {
+                        id: "s1",
+                        name: "Salchipapa",
+                        desc: "Papas fritas, salchichas, maíz y queso mozzarella fundido.",
+                        price: 0
+                    },
+                    {
+                        id: "s2",
+                        name: "Salchipollo",
+                        desc: "Papas fritas, salchichas, maíz, pollo asado picado y queso mozzarella fundido.",
+                        price: 0
+                    },
+                    {
+                        id: "s3",
+                        name: "Salchipork",
+                        desc: "Papas fritas, salchichas, puerco frito, maíz y queso mozzarella fundido.",
+                        price: 0
+                    },
+                    {
+                        id: "s4",
+                        name: "Salchipapa Full Aurora",
+                        desc: "Papas fritas, salchichas, pollo, carne, chorizo, tocineta, puerco frito, maíz y queso mozzarella fundido.",
+                        price: 0
+                    }
+                ]
+            },
+            {
+                id: "enrollados",
+                title: "Enrollados",
+                icon: "🌯",
+                note: "Realizamos nuestros mismos panes.",
+                items: [
+                    {
+                        id: "e1",
+                        name: "Enrollado Mixto",
+                        desc: "Pan árabe, (proteína) carne, pollo, cebolla, lechuga, tomate, papita rallada, queso amarillo, queso pecorino.",
+                        price: 0
+                    },
+                    {
+                        id: "e2",
+                        name: "Enrollado Full",
+                        desc: "Pan árabe, mixto carne, pollo, chuleta ahumada, tocineta, cebolla, lechuga, tomate, papita rallada, jamón, queso amarillo, queso pecorino.",
+                        price: 0
+                    }
+                ]
+            },
+            {
+                id: "adicionales",
+                title: "Adicionales",
+                icon: "➕",
+                items: [
+                    { id: "a1", name: "Papas Fritas 300gr", desc: "", price: 0 },
+                    { id: "a2", name: "Huevos", desc: "", price: 0 },
+                    { id: "a3", name: "Jamón", desc: "", price: 0 },
+                    { id: "a4", name: "Queso", desc: "", price: 0 },
+                    { id: "a5", name: "Tocineta", desc: "", price: 0 }
+                ]
+            },
+            {
+                id: "bebidas",
+                title: "Bebidas",
+                icon: "🥤",
+                items: [
+                    { id: "b1", name: "Refresco Botellita 355ml", desc: "", price: 0 },
+                    { id: "b2", name: "Pepsi 1 LT", desc: "", price: 0 },
+                    { id: "b3", name: "Pepsi 1,5 LT", desc: "", price: 0 },
+                    { id: "b4", name: "Glup 1 LT", desc: "", price: 0 },
+                    { id: "b5", name: "Nestea", desc: "", price: 0 },
+                    { id: "b6", name: "Agua Mineral", desc: "", price: 0 }
+                ]
+            }
+        ];
+
+        // Estado global
+        let cart = {};
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let currentCustomItemId = null;
+
+        // Extraer ingredientes desde la descripción
+        function parseIngredients(desc) {
+            if (!desc) return [];
+            return desc
+                .replace(/\.$/, '')
+                .replace(/\s+y\s+/gi, ', ')
+                .split(',')
+                .map(i => i.trim())
+                .filter(Boolean);
+        }
+
+        // Renderizar menú filtrado por categoría y búsqueda
+        function renderMenu(filterCat = 'all') {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = '';
+
+            const query = searchQuery.trim().toLowerCase();
+
+            const filteredSections = (filterCat === 'all'
+                ? MENU_DATA
+                : MENU_DATA.filter(sec => sec.id === filterCat))
+                .map(section => {
+                    if (!query) return section;
+                    const matchedItems = section.items.filter(item =>
+                        item.name.toLowerCase().includes(query) ||
+                        (item.desc && item.desc.toLowerCase().includes(query))
+                    );
+                    return { ...section, items: matchedItems };
+                })
+                .filter(section => section.items.length > 0);
+
+            if (filteredSections.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-2xl border border-slate-800 bg-aurora-card/60">
+                        <p class="text-sm text-slate-300 font-semibold">No encontramos resultados para "${searchQuery}"</p>
+                        <button onclick="clearSearch()" class="mt-3 px-4 py-1.5 rounded-full bg-aurora-blue/15 text-aurora-blue border border-aurora-blue/35 text-xs font-semibold">
+                            Ver todo el menú
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredSections.forEach(section => {
+                const sectionEl = document.createElement('section');
+                sectionEl.className = 'deco-frame rounded-2xl bg-aurora-card/75 p-4 backdrop-blur-sm';
+
+                const itemsHtml = section.items.map(item => {
+                    const qty = getItemTotalQty(item.id);
+                    const hasIngredients = parseIngredients(item.desc).length > 0;
+                    const priceText = item.price > 0 ? `$${item.price.toFixed(2)}` : '';
+
+                    return `
+                        <div class="card-neon rounded-xl bg-[#0a0f18] border border-slate-800/90 p-3.5 transition-all flex justify-between items-center gap-3">
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-display font-bold text-sm text-white leading-snug">${item.name}</h3>
+                                ${item.desc ? `<p class="text-xs text-slate-400 mt-1 leading-relaxed">${item.desc}</p>` : ''}
+                                ${priceText ? `
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="font-display font-extrabold text-aurora-blue text-sm">${priceText}</span>
+                                </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Botón rápido + / Contador -->
+                            <div class="shrink-0">
+                                ${qty === 0 ? `
+                                    <button onclick="${hasIngredients ? `openCustomizeModal('${item.id}')` : `addToCart('${item.id}')`}" aria-label="Agregar ${item.name}" class="w-9 h-9 rounded-xl bg-aurora-blue/15 hover:bg-aurora-blue text-aurora-blue hover:text-slate-950 border border-aurora-blue/40 flex items-center justify-center font-bold text-lg transition-all active:scale-90">
+                                        +
+                                    </button>
+                                ` : `
+                                    <div class="flex items-center gap-1.5 bg-slate-900 border border-aurora-blue/50 rounded-xl p-1">
+                                        <button onclick="removeLastOfItem('${item.id}')" class="w-6 h-6 rounded-lg bg-slate-800 text-white text-xs font-bold flex items-center justify-center">-</button>
+                                        <span class="text-xs font-bold text-white px-1">${qty}</span>
+                                        <button onclick="${hasIngredients ? `openCustomizeModal('${item.id}')` : `addToCart('${item.id}')`}" class="w-6 h-6 rounded-lg bg-aurora-blue text-slate-950 text-xs font-bold flex items-center justify-center">+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                sectionEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-800/80 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">${section.icon}</span>
+                            <h2 class="font-display font-extrabold text-base uppercase tracking-wide text-white">${section.title}</h2>
+                        </div>
+                        <span class="text-[10px] text-aurora-blue/80 font-semibold uppercase tracking-widest">${section.items.length} opciones</span>
+                    </div>
+                    ${section.note ? `
+                        <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-aurora-blue/10 border border-aurora-blue/25 text-[11px] text-sky-300 font-medium">
+                            <span>✦</span> ${section.note}
+                        </div>
+                    ` : ''}
+                    <div class="space-y-3">
+                        ${itemsHtml}
+                    </div>
+                `;
+
+                container.appendChild(sectionEl);
+            });
+        }
+
+        // Búsqueda rápida
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderMenu(currentCategory);
+        });
+
+        function clearSearch() {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderMenu(currentCategory);
+        }
+
+        // Filtro por pestañas de categoría
+        document.getElementById('categoryTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.cat-btn');
+            if (!btn) return;
+
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.className = 'cat-btn shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-card text-slate-300 border border-slate-800 hover:border-aurora-blue/50';
+            });
+
+            btn.className = 'cat-btn active shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-aurora-blue text-slate-950 shadow-[0_0_12px_rgba(0,168,255,0.45)]';
+            currentCategory = btn.dataset.cat;
+            renderMenu(currentCategory);
+        });
+
+        // Buscar producto por ID
+        function findItem(id) {
+            for (const sec of MENU_DATA) {
+                const found = sec.items.find(i => i.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function getItemTotalQty(baseId) {
+            return Object.values(cart)
+                .filter(entry => entry.baseId === baseId)
+                .reduce((acc, entry) => acc + entry.qty, 0);
+        }
+
+        // Modal de personalización "A tu gusto"
+        function openCustomizeModal(id) {
+            const item = findItem(id);
+            if (!item) return;
+
+            currentCustomItemId = id;
+            document.getElementById('customItemName').textContent = item.name;
+            document.getElementById('customNoteInput').value = '';
+
+            const ingredients = parseIngredients(item.desc);
+            const list = document.getElementById('customIngredientsList');
+            list.innerHTML = ingredients.map(ing => `
+                <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#080b10] border border-slate-800 cursor-pointer hover:border-aurora-blue/45 transition-colors">
+                    <span class="text-xs text-slate-200">${ing}</span>
+                    <input type="checkbox" checked data-ingredient="${ing.replace(/"/g, '&quot;')}" class="w-4 h-4 accent-[#00a8ff] rounded">
+                </label>
+            `).join('');
+
+            const modal = document.getElementById('customizeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCustomizeModal() {
+            const modal = document.getElementById('customizeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentCustomItemId = null;
+        }
+
+        function confirmCustomOrder() {
+            if (!currentCustomItemId) return;
+            const checkboxes = document.querySelectorAll('#customIngredientsList input[type="checkbox"]');
+            const removed = [];
+            checkboxes.forEach(cb => {
+                if (!cb.checked) removed.push(cb.dataset.ingredient);
+            });
+            const note = document.getElementById('customNoteInput').value.trim();
+
+            addToCart(currentCustomItemId, removed, note);
+            closeCustomizeModal();
+            showToast(removed.length || note ? 'Agregado a tu gusto' : 'Agregado al pedido');
+        }
+
+        // Gestión del carrito
+        function addToCart(id, removed = [], note = '') {
+            const item = findItem(id);
+            if (!item) return;
+
+            const customParts = [];
+            if (removed.length > 0) customParts.push(`Sin: ${removed.join(', ')}`);
+            if (note) customParts.push(`Nota: ${note}`);
+            const customLabel = customParts.join(' | ');
+            const cartKey = customLabel ? `${id}__${customLabel}` : id;
+
+            if (!cart[cartKey]) {
+                cart[cartKey] = { ...item, cartKey, baseId: id, customLabel, qty: 0 };
+            }
+            cart[cartKey].qty += 1;
+            updateCartUI();
+            renderMenu(currentCategory);
+        }
+
+        function removeLastOfItem(baseId) {
+            const keys = Object.keys(cart).filter(k => cart[k].baseId === baseId);
+            if (keys.length === 0) return;
+            removeFromCart(keys[keys.length - 1]);
+        }
+
+        function removeFromCart(cartKey) {
+            if (!cart[cartKey]) return;
+            cart[cartKey].qty -= 1;
+            if (cart[cartKey].qty <= 0) delete cart[cartKey];
+            updateCartUI();
+            renderMenu(currentCategory);
+            if (document.getElementById('orderModal').classList.contains('flex')) {
+                renderModalItems();
+            }
+        }
+
+        function addCartEntry(cartKey) {
+            if (!cart[cartKey]) return;
+            cart[cartKey].qty += 1;
+            updateCartUI();
+            renderMenu(currentCategory);
+            if (document.getElementById('orderModal').classList.contains('flex')) {
+                renderModalItems();
+            }
+        }
+
+        function clearCart() {
+            cart = {};
+            updateCartUI();
+            renderMenu(currentCategory);
+            closeOrderModal();
+        }
+
+        function updateCartUI() {
+            const items = Object.values(cart);
+            const totalQty = items.reduce((acc, i) => acc + i.qty, 0);
+            const totalPrice = items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+            document.getElementById('cartCount').textContent = totalQty;
+            document.getElementById('cartTotal').textContent = totalPrice > 0 ? `$${totalPrice.toFixed(2)}` : 'Ver selección';
+            document.getElementById('modalTotal').textContent = totalPrice > 0 ? `$${totalPrice.toFixed(2)}` : 'Por confirmar';
+
+            const bar = document.getElementById('cartBar');
+            if (totalQty > 0) {
+                bar.classList.remove('translate-y-28');
+            } else {
+                bar.classList.add('translate-y-28');
+            }
+        }
+
+        // Modal de pedido
+        function openOrderModal() {
+            renderModalItems();
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderModalItems() {
+            const list = document.getElementById('orderItemsList');
+            const items = Object.values(cart);
+            if (items.length === 0) {
+                closeOrderModal();
+                return;
+            }
+
+            list.innerHTML = items.map(item => `
+                <div class="flex justify-between items-center bg-[#080b10] p-3 rounded-xl border border-slate-800 gap-2">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-bold text-white">${item.name}</p>
+                        ${item.customLabel ? `<p class="text-[11px] text-amber-300/90 mt-0.5 leading-snug">${item.customLabel}</p>` : ''}
+                        <p class="text-[11px] text-aurora-blue font-semibold mt-0.5">${item.price > 0 ? `$${(item.price * item.qty).toFixed(2)}` : 'Precio por confirmar'}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="removeFromCart('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="addCartEntry('${item.cartKey.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-aurora-blue text-slate-950 text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Enviar pedido por WhatsApp
+        function sendWhatsAppOrder() {
+            const items = Object.values(cart);
+            if (items.length === 0) return;
+
+            let message = "🍔 *NUEVO PEDIDO - AURORA BURGER & MORE* 🍔\n\n";
+            let total = 0;
+
+            items.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                message += `• ${item.qty}x ${item.name}${item.price > 0 ? ` ($${sub.toFixed(2)})` : ''}\n`;
+                if (item.customLabel) {
+                    message += `   _${item.customLabel}_\n`;
+                }
+            });
+
+            if (total > 0) {
+                message += `\n*Total estimado:* $${total.toFixed(2)}\n`;
+            } else {
+                message += `\n*Total:* Por confirmar\n`;
+            }
+            message += "\n¡Hola! Me gustaría realizar este pedido.";
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Toast visual
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0');
+            setTimeout(() => {
+                t.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+        });
+    </script>
+</body>
+</html>
